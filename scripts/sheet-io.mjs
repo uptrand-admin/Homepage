@@ -81,6 +81,7 @@ export function inspectTab(tab, table) {
 
   if (tab.kind === "rows") {
     const header = table[0].map((h) => h.trim());
+    const allowed = new Set([...tab.header, ...(tab.optionalColumns ?? [])]);
     const missing = tab.header.filter((h) => !header.includes(h));
 
     // 열이 없으면 값이 엉뚱한 칸에서 읽히므로 그냥 두면 안 된다.
@@ -103,12 +104,12 @@ export function inspectTab(tab, table) {
       .map((row, i) => ({
         line: i + 2, // 시트에서 보이는 줄 번호. 1번째 줄이 머리글이다.
         name: String(row[1] ?? row[0] ?? "").slice(0, 20),
-        extra: row.slice(tab.header.length).filter((c) => String(c).trim() !== ""),
+        extra: row.filter((cell, index) => !allowed.has(header[index]) && String(cell).trim() !== ""),
       }))
       .filter((r) => r.extra.length > 0);
 
     if (spilled.length) {
-      error(`${tab.header.length}번째 열보다 뒤에 값이 있는 줄이 ${spilled.length}개 있습니다.`);
+      error(`정의되지 않은 열에 값이 있는 줄이 ${spilled.length}개 있습니다.`);
       // 몇 개인지만 알려 주면 어디를 볼지 알 수 없으므로 실제 값을 함께 보인다.
       for (const r of spilled.slice(0, 3)) {
         const shown = r.extra.map((c) => `"${String(c).slice(0, 30)}"`).join(", ");

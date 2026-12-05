@@ -248,6 +248,7 @@ export const TABS = [
       "주소이름", "제목", "한 줄 소개", "상태", "태그", "썸네일", "플레이 영상",
       "스크린샷", "개발 기간", "참여 인원", "개발 도구", "본문", "링크", "상세 페이지", "성과",
     ],
+    optionalColumns: ["출시 여부", "팀장"],
     read: (rows, draft) => {
       draft.games = rows.map((r) => ({
         slug: text(r[0]),
@@ -268,6 +269,8 @@ export const TABS = [
         }),
         detailPage: text(r[13]),
         awards: lines(r[14]),
+        ...(bool(r[15]) ? { published: true } : {}),
+        ...(text(r[16]) ? { leader: text(r[16]) } : {}),
       }));
     },
     write: (content) =>
@@ -276,7 +279,7 @@ export const TABS = [
         csvListOut(g.tags), g.thumb ?? "", g.video, mediaOut(g.gallery),
         g.period, g.team, csvListOut(g.tools), linesOut(g.body),
         linesOut((g.links ?? []).map((l) => `${l.label} | ${l.href} | ${l.kind}`)),
-        g.detailPage, linesOut(g.awards),
+        g.detailPage, linesOut(g.awards), g.published ? "TRUE" : "", g.leader ?? "",
       ]),
   },
 
@@ -403,12 +406,9 @@ export function tablesToContent(tables, base) {
       const map = new Map(table.slice(1).map((r) => [String(r[0]).trim(), r[1]]));
       tab.read((label) => map.get(label), draft);
     } else {
-      const width = tab.header.length;
-      const rows = table.slice(1).map((r) => {
-        const padded = r.slice(0, width);
-        while (padded.length < width) padded.push("");
-        return padded;
-      });
+      const columns = [...tab.header, ...(tab.optionalColumns ?? [])];
+      const indices = columns.map((column) => table[0].findIndex((cell) => cell.trim() === column));
+      const rows = table.slice(1).map((row) => indices.map((index) => row[index] ?? ""));
       tab.read(rows, draft);
     }
   }
@@ -420,7 +420,7 @@ export function tablesToContent(tables, base) {
 export function contentToTables(content) {
   const out = {};
   for (const tab of TABS) {
-    const header = tab.kind === "kv" ? ["항목", "값", "설명"] : tab.header;
+    const header = tab.kind === "kv" ? ["항목", "값", "설명"] : [...tab.header, ...(tab.optionalColumns ?? [])];
     out[tab.name] = [header, ...tab.write(content)];
   }
   return out;

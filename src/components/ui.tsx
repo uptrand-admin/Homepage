@@ -109,7 +109,7 @@ export function FilterTabs({
               className={`rounded-full border px-4 py-1.5 text-sm font-bold transition-all ${
                 on
                   ? "border-orange bg-orange text-white"
-                  : "border-line bg-white text-body hover:border-line-strong hover:text-title"
+                  : "border-line bg-surface text-body hover:border-line-strong hover:text-title"
               }`}
             >
               {item}
@@ -144,7 +144,7 @@ export function MoreButton({ onClick, label }: { onClick: () => void; label: str
       <button
         type="button"
         onClick={onClick}
-        className="rounded-full border border-line bg-white px-8 py-3 font-bold text-body shadow-card transition-all hover:-translate-y-0.5 hover:border-orange hover:text-orange"
+        className="rounded-full border border-line bg-surface px-8 py-3 font-bold text-body shadow-card transition-all hover:-translate-y-0.5 hover:border-orange hover:text-orange"
       >
         {label}
       </button>
@@ -198,7 +198,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[2000] flex items-center justify-center bg-title/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[2000] flex items-center justify-center bg-inverse/80 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="presentation"
     >
@@ -208,7 +208,7 @@ export function Modal({
         aria-labelledby={labelledBy}
         onClick={(e) => e.stopPropagation()}
         className={`animate-modal flex max-h-[90vh] w-full flex-col overflow-hidden rounded-3xl shadow-2xl ${width} ${
-          tone === "dark" ? "bg-[#2f3136] text-slate-200" : "bg-white"
+          tone === "dark" ? "bg-[#2f3136] text-slate-200" : "bg-surface"
         }`}
       >
         {children}
@@ -226,8 +226,8 @@ export function ModalClose({ onClose, tone = "light" }: { onClose: () => void; t
       aria-label="닫기"
       className={`grid size-10 shrink-0 place-items-center rounded-full transition-all hover:rotate-90 ${
         tone === "dark"
-          ? "bg-white/10 text-white hover:bg-white hover:text-title"
-          : "bg-line text-title hover:bg-title hover:text-white"
+          ? "bg-white/10 text-white hover:bg-white hover:text-slate-900"
+          : "bg-line text-title hover:bg-title hover:text-base"
       }`}
     >
       <Icon name="close" className="size-5" />

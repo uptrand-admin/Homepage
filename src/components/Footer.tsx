@@ -5,7 +5,7 @@ import { asset } from "@/lib/asset";
 
 export function Footer() {
   return (
-    <footer className="bg-title px-5 pt-15 pb-10 text-slate-400 sm:px-8">
+    <footer className="bg-inverse px-5 pt-15 pb-10 text-slate-400 sm:px-8">
       <div className="mx-auto flex max-w-[1140px] flex-col items-center gap-8 sm:flex-row sm:justify-between">
         <div className="text-center sm:text-left">
           <Image

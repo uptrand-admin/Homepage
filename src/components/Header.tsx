@@ -1,5 +1,6 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -17,9 +18,19 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  function toggleTheme() {
+    const root = document.documentElement;
+    const isDark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = isDark ? "light" : "dark";
+    root.dataset.theme = theme;
+    try { localStorage.setItem("uptrand-theme", theme); } catch {}
+  }
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[1000] border-b border-line bg-white/85 backdrop-blur-md transition-shadow ${
+      className={`fixed inset-x-0 top-0 z-[1000] border-b border-line bg-surface/85 backdrop-blur-md transition-shadow ${
         lifted ? "shadow-card" : ""
       }`}
     >
@@ -36,11 +47,19 @@ export function Header() {
             width={1600}
             height={448}
             priority
-            className="h-6 w-auto sm:h-7"
+            className="logo-light h-6 w-auto sm:h-7"
+          />
+          <Image
+            src={asset("/images/logo-dark.png")}
+            alt=""
+            width={1600}
+            height={448}
+            priority
+            className="logo-dark h-6 w-auto sm:h-7"
           />
         </Link>
 
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav className="hidden items-center gap-6 lg:gap-10 md:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -58,30 +77,42 @@ export function Header() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
-          className="grid size-10 place-items-center rounded-lg border border-line text-title md:hidden"
-        >
-          <span className="relative block h-3 w-4">
-            <span
-              className={`absolute inset-x-0 top-0 h-0.5 bg-current transition-transform ${
-                open ? "translate-y-[5px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`absolute inset-x-0 bottom-0 h-0.5 bg-current transition-transform ${
-                open ? "-translate-y-[7px] -rotate-45" : ""
-              }`}
-            />
-          </span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="화면 테마 전환"
+            title="화면 테마 전환"
+            className="grid size-10 place-items-center rounded-lg border border-line text-title hover:bg-subtle"
+          >
+            <Moon className="logo-light size-5" aria-hidden="true" />
+            <Sun className="logo-dark size-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+            className="grid size-10 place-items-center rounded-lg border border-line text-title md:hidden"
+          >
+            <span className="relative block h-3 w-4">
+              <span
+                className={`absolute inset-x-0 top-0 h-0.5 bg-current transition-transform ${
+                  open ? "translate-y-[5px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute inset-x-0 bottom-0 h-0.5 bg-current transition-transform ${
+                  open ? "-translate-y-[7px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       {open ? (
-        <nav className="border-t border-line bg-white/95 px-5 py-3 backdrop-blur-xl md:hidden">
+        <nav className="border-t border-line bg-surface/95 px-5 py-3 backdrop-blur-xl md:hidden">
           {nav.map((item) => (
             <Link
               key={item.href}

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Placeholder } from "@/components/ui";
-import { statusLabels, type Game } from "@/data/content";
+import { teamSummary, statusLabels, type Game } from "@/data/content";
 import { asset } from "@/lib/asset";
 import { youtubeThumb } from "@/lib/youtube";
 
@@ -96,7 +96,7 @@ export function GameDetail({ game, titleId }: { game: Game; titleId?: string }) 
                 href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-bold text-title shadow-card transition-all hover:-translate-y-0.5 hover:border-orange hover:text-orange"
+                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-bold text-title shadow-card transition-all hover:-translate-y-0.5 hover:border-orange hover:text-orange"
               >
                 {link.label}
                 <Icon
@@ -125,7 +125,7 @@ export function GameDetail({ game, titleId }: { game: Game; titleId?: string }) 
         <div className="mb-2 flex flex-wrap gap-2">
           <span
             className={`rounded-md px-2.5 py-1 text-xs font-extrabold text-white ${
-              game.status === "released" ? "bg-blue" : "bg-orange"
+              game.status === "released" ? "bg-blue-700" : "bg-orange"
             }`}
           >
             {statusLabels[game.status]}
@@ -159,7 +159,7 @@ export function GameDetail({ game, titleId }: { game: Game; titleId?: string }) 
           <dt className="font-bold text-title">개발 기간</dt>
           <dd className="text-body">{game.period}</dd>
           <dt className="font-bold text-title">참여 인원</dt>
-          <dd className="text-body">{game.team}</dd>
+          <dd className="text-body">{teamSummary(game)}</dd>
           <dt className="font-bold text-title">개발 도구</dt>
           <dd className="text-body">{game.tools.join(", ")}</dd>
         </dl>
@@ -178,12 +178,12 @@ function Awards({ items }: { items: string[] }) {
   if (items.length === 0) return null;
 
   return (
-    <section className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
-      <h4 className="flex items-center gap-2 text-sm font-extrabold text-amber-900">
+    <section className="mt-6 rounded-2xl border border-award-line bg-award-surface/70 p-5">
+      <h4 className="flex items-center gap-2 text-sm font-extrabold text-award-ink">
         <Icon name="trophy" className="size-4" />
         수상 · 전시
         {items.length > 1 ? (
-          <span className="rounded-full bg-amber-200 px-2 py-0.5 text-xs font-extrabold text-amber-900">
+          <span className="rounded-full bg-award-line px-2 py-0.5 text-xs font-extrabold text-award-ink">
             {items.length}
           </span>
         ) : null}
@@ -196,7 +196,7 @@ function Awards({ items }: { items: string[] }) {
               aria-hidden="true"
               className="mt-1.5 size-1.5 shrink-0 rounded-full bg-amber-500"
             />
-            <span className="font-bold text-amber-900">{item}</span>
+            <span className="font-bold text-award-ink">{item}</span>
           </li>
         ))}
       </ul>

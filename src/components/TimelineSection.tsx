@@ -48,7 +48,7 @@ export function TimelineSection() {
               <button
                 type="button"
                 onClick={() => setOpenSlug(item.slug)}
-                className="mt-2 block w-full rounded-2xl border border-line bg-white px-7 py-6 text-left shadow-card transition-all hover:-translate-y-1 hover:border-blue hover:shadow-lift"
+                className="mt-2 block w-full rounded-2xl border border-line bg-surface px-7 py-6 text-left shadow-card transition-all hover:-translate-y-1 hover:border-blue hover:shadow-lift"
               >
                 <h3 className="text-[1.2rem] font-extrabold text-title break-keep-ko">
                   {item.title}
@@ -146,7 +146,7 @@ function TimelineDetail({ entry, onClose }: { entry: TimelineEntry; onClose: () 
                  * 박스를 삐져나온다. 짧은 상들은 80px 로 나란히 두되(min-w), 긴 것은
                  * 내용만큼 늘리고, 그래도 넘치면 단어를 끊어 박스 안에 가둔다.
                  */}
-                <span className="min-w-20 max-w-[45%] shrink-0 rounded-md bg-amber-100 px-2 py-1 text-center text-xs leading-snug font-extrabold text-amber-800 break-keep-ko [overflow-wrap:anywhere]">
+                <span className="min-w-20 max-w-[45%] shrink-0 rounded-md bg-award-surface px-2 py-1 text-center text-xs leading-snug font-extrabold text-award-ink break-keep-ko [overflow-wrap:anywhere]">
                   {award.prize}
                 </span>
                 <span className="flex-1 font-bold text-title break-keep-ko">{award.work}</span>

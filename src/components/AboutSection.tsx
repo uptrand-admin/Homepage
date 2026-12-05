@@ -46,7 +46,7 @@ function Story() {
           {about.stats.map((stat, i) => (
             <div
               key={stat.label}
-              className="flex-1 rounded-2xl bg-title px-6 py-5 text-white shadow-lift"
+              className="flex-1 rounded-2xl bg-inverse px-6 py-5 text-white shadow-lift"
             >
               <div
                 className={`font-display text-[2.2rem] leading-none font-black ${
@@ -63,7 +63,7 @@ function Story() {
 
       <Reveal delay={120}>
         {/* 옆 칸 높이에 맞춰 늘어난다. 남는 공간을 아래로만 몰지 않도록 세로 가운데로 둔다. */}
-        <div className="flex h-full flex-col justify-center rounded-3xl border border-line bg-white p-4 shadow-lift">
+        <div className="flex h-full flex-col justify-center rounded-3xl border border-line bg-surface p-4 shadow-lift">
           <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-subtle">
             {about.video ? (
               <iframe
@@ -122,7 +122,7 @@ function Activities() {
 
 function ActivityCard({ lead, name, body }: { lead: string; name: string; body: string }) {
   return (
-    <div className="h-full rounded-2xl border border-line bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:border-blue hover:shadow-lift">
+    <div className="h-full rounded-2xl border border-line bg-surface p-6 shadow-card transition-all hover:-translate-y-1 hover:border-blue hover:shadow-lift">
       <span className="text-xs font-bold text-blue">* {lead}</span>
       <h4 className="mt-1.5 text-xl font-extrabold text-title">{name}</h4>
       <p className="mt-3 leading-relaxed text-body break-keep-ko">{body}</p>

@@ -21,6 +21,8 @@ export type Game = {
   gallery: Media[];
   period: string;
   team: string;
+  leader?: string;
+  published?: boolean;
   tools: string[];
   body: string[];
   links: { label: string; href: string; kind: string }[];
@@ -152,3 +154,20 @@ export function getGame(slug: string) {
 export const albumCategories = ["전체", ...new Set(albums.map((a) => a.category))];
 
 export const timelineCategories = ["전체", ...new Set(timeline.map((t) => t.category))];
+
+export function teamSummary(game: Game): string {
+  if (!game.leader) return game.team;
+  const value = game.team.trim();
+  const total = /^(?:총\s*)?(\d+)\s*(?:명)?$/.exec(value);
+  const roles = value.split(/[,，\n]/).map((role) => /^[^\d]+?(\d+)\s*(?:명)?\s*$/.exec(role));
+  const size = total ? Number(total[1]) : roles.every(Boolean)
+    ? roles.reduce((sum, role) => sum + Number(role?.[1]), 0)
+    : 0;
+  return size > 1 ? `팀장 ${game.leader} 외 ${size - 1}명` : `팀장 ${game.leader}`;
+}
+
+export function awardCount(game: Game): number {
+  return game.awards.filter((award) =>
+    !/전시|쇼케이스|출품|참가/.test(award) || /수상|입상|Award|Prize/i.test(award)
+  ).length;
+}

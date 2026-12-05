@@ -49,7 +49,7 @@ export default async function GamePage({ params }: PageProps<"/games/[slug]">) {
           ← 게임 목록으로
         </Link>
 
-        <div className="mt-6 rounded-3xl border border-line bg-white p-6 shadow-card sm:p-10">
+        <div className="mt-6 rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-10">
           <GameDetail game={game} />
         </div>
 

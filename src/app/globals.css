@@ -9,6 +9,11 @@
   --color-line-strong: #cbd5e1;
   --color-subtle: #f1f5f9;
 
+  --color-inverse: #0f172a;
+  --color-award-surface: light-dark(#fffbeb, #302318);
+  --color-award-line: light-dark(#fde68a, #684824);
+  --color-award-ink: light-dark(#78350f, #fde3a7);
+
   --color-orange: #ff5722;
   --color-orange-dark: #f4511e;
   --color-blue: #3b82f6;
@@ -24,6 +29,35 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+    --color-base: light-dark(#f8fafc, #0b1220);
+    --color-surface: light-dark(#ffffff, #151f30);
+    --color-title: light-dark(#0f172a, #f1f5f9);
+    --color-body: light-dark(#475569, #bbc8db);
+    --color-line: light-dark(#e2e8f0, #2c3b52);
+    --color-line-strong: light-dark(#cbd5e1, #465870);
+    --color-subtle: light-dark(#f1f5f9, #202c40);
+    --color-blue: light-dark(#3b82f6, #70a6ff);
+    --color-blue-tint: light-dark(#eff6ff, #182d4e);
+    --color-orange-tint: light-dark(#fff7ed, #39241c);
+    --grid-line: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.05));
+  }
+
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  :root[data-theme="dark"] .logo-light { display: none; }
+  :root[data-theme="light"] .logo-dark { display: none; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .logo-light { display: none; }
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .logo-dark { display: none; }
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
@@ -64,8 +98,8 @@
 /* 은은한 기술 격자 배경. 페이지 전체에 고정된다. */
 @utility bg-grid {
   background-image:
-    linear-gradient(rgb(0 0 0 / 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(0 0 0 / 0.03) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 30px 30px;
 }
 

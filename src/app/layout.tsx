@@ -51,7 +51,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${pretendard.variable} ${montserrat.variable} h-full`}>
+    <html lang="ko" suppressHydrationWarning className={`${pretendard.variable} ${montserrat.variable} h-full`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            const theme = localStorage.getItem("uptrand-theme");
+            if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+          } catch {}
+        ` }} />
+      </head>
       <body className="flex min-h-full flex-col overflow-x-hidden">
         <div
           className="bg-grid pointer-events-none fixed inset-0 -z-10"

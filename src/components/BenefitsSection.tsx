@@ -29,7 +29,7 @@ export function BenefitsSection() {
       <div className={`mx-auto grid gap-8 sm:grid-cols-2 ${columns}`}>
         {benefits.map((item, i) => (
           <Reveal key={item.title} delay={i * 100}>
-            <div className="h-full rounded-2xl border border-line bg-white px-8 py-10 text-center shadow-card transition-all hover:-translate-y-2 hover:border-blue hover:shadow-hover">
+            <div className="h-full rounded-2xl border border-line bg-surface px-8 py-10 text-center shadow-card transition-all hover:-translate-y-2 hover:border-blue hover:shadow-hover">
               <div
                 className={`mx-auto mb-5 grid size-17 place-items-center rounded-2xl ${
                   i % 2 === 1 ? "bg-orange-tint text-orange" : "bg-blue-tint text-blue"
@@ -51,7 +51,7 @@ export function JoinSection() {
   return (
     <Section id="join" className="pb-30">
       <Reveal>
-        <div className="relative mx-auto max-w-[900px] overflow-hidden rounded-[30px] border border-line bg-white px-6 py-16 text-center shadow-hover sm:px-10 sm:py-20">
+        <div className="relative mx-auto max-w-[900px] overflow-hidden rounded-[30px] border border-line bg-surface px-6 py-16 text-center shadow-hover sm:px-10 sm:py-20">
           <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-orange to-blue" />
 
           <h3 className="font-display text-[1.9rem] font-black tracking-tight text-title sm:text-[2.5rem]">
