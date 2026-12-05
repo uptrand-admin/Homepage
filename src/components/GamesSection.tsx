@@ -17,10 +17,9 @@ import {
 import { awardCount, games, statusLabels, teamSummary, type Game } from "@/data/content";
 import { asset, route } from "@/lib/asset";
 
-const published = games.filter((game) => game.published);
 const awarded = games.filter((game) => awardCount(game) > 0)
   .sort((a, b) => awardCount(b) - awardCount(a));
-const sideProjects = games.filter((game) => !game.published && awardCount(game) === 0);
+const sideProjects = games.filter((game) => awardCount(game) === 0);
 const INITIAL = 4;
 
 export function GamesSection() {
@@ -36,11 +35,10 @@ export function GamesSection() {
   }, [openSlug]);
 
   return (
-    <Section id="games" tinted className="mt-15">
+    <Section id="games" tinted>
       <SectionTitle lead="OUR" accent="GAMES" />
 
       <div className="space-y-12">
-        <GameGroup title="출시 작품" items={published} onOpen={setOpenSlug} />
         <GameGroup title="수상작" items={awarded} onOpen={setOpenSlug} />
         <GameGroup title="사이드 프로젝트" items={sideProjects} onOpen={setOpenSlug} />
       </div>
@@ -88,10 +86,10 @@ function GameGroup({ title, items, onOpen }: {
       <h3 className="mb-5 text-xl font-extrabold text-title">{title}</h3>
       {items.length === 0 ? (
         <p className="rounded-xl border border-dashed border-line-strong px-5 py-5 text-sm text-body">
-          {title === "출시 작품" ? "아직 출시 작품이 없습니다." : "등록된 작품이 없습니다."}
+          등록된 작품이 없습니다.
         </p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((game, index) => (
             <Reveal key={game.slug} delay={(index % 4) * 80}>
               <GameCard game={game} onOpen={() => onOpen(game.slug)} />

@@ -9,8 +9,8 @@ export default function HomePage() {
   return (
     <>
       <HashScroll />
-      <GamesSection />
       <Hero />
+      <GamesSection />
       <AboutSection />
       <TimelineSection />
       <BenefitsSection />
